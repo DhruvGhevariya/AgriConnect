@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart - AgriConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/customer.css">
+    <style>
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .cart-details {
+            flex-grow: 1;
+        }
+
+        .cart-price {
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar customer-header">
+        <div class="container nav-flex">
+            <a href="customer-home.html" class="logo">🌱 AgriConnect</a>
+            <div class="nav-links">
+                <a href="customer-home.html">Home</a>
+                <a href="cart.html" style="color: var(--primary-green)">
+                    🛒 <span id="cartCount" class="cart-count">0</span>
+                </a>
+                <a href="profile.html">Profile</a>
+                <div class="auth-links"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 40px;">
+        <h1>Shopping Cart</h1>
+
+        <div id="cartItemsContainer">
+            <!-- Populated by JS -->
+        </div>
+
+        <div id="cartSummary" style="display: none;">
+            <div class="cart-total">Total: RS <span id="totalAmount">0</span></div>
+            <div style="text-align: right;">
+                <button onclick="clearCart()" class="btn btn-secondary" style="margin-right: 10px;">Clear Cart</button>
+                <a href="payment.html" class="btn btn-primary">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/customer.js"></script>
+    <script>
+        function renderCart() {
+            const cart = DB.getCart();
+            const container = document.getElementById('cartItemsContainer');
+            const summary = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="empty-cart"><h3>Your cart is empty</h3><a href="customer-home.html" class="btn btn-secondary" style="margin-top: 20px">Start Shopping</a></div>';
+                summary.style.display = 'none';
+                return;
+            }
+
+            summary.style.display = 'block';
+            let total = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <img src="../images/${item.image}" onerror="this.src='https://placehold.co/100?text=${item.name}'" class="cart-img" alt="${item.name}">
+                        <div class="cart-details">
+                            <h3>${item.name}</h3>
+                            <p>Price: RS ${item.price} x ${item.quantity}</p>
+                        </div>
+                        <div class="cart-price">RS ${itemTotal}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('totalAmount').textContent = total;
+        }
+
+        function clearCart() {
+            if (confirm('Clear cart?')) {
+                DB.clearCart();
+                renderCart();
+                updateCartCount();
+            }
+        }
+
+        renderCart();
+    </script>
+</body>
+
+</html>

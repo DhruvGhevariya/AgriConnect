@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Profit Analytics - AgriConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/farmer.css">
+    <style>
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            margin-top: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .bar-group {
+            text-align: center;
+            width: 60px;
+        }
+
+        .bar {
+            background: var(--vibrant-orange);
+            width: 40px;
+            margin: 0 auto;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: height 1s ease;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+        }
+
+        .bar-label {
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar farmer-header">
+        <div class="container nav-flex">
+            <a href="farmer-home.html" class="logo">🌱 AgriConnect</a>
+            <div class="nav-links">
+                <a href="farmer-home.html">Dashboard</a>
+                <a href="orders.html">Orders</a>
+                <a href="profit.html" style="color: var(--vibrant-orange)">Profit</a>
+                <div class="auth-links"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 40px;">
+        <h1>Profit Analytics</h1>
+
+        <div class="card" style="margin-top: 30px;">
+            <h3>Monthly Earnings (2025)</h3>
+
+            <div class="bar-chart" id="profitChart">
+                <!-- Populated by JS -->
+            </div>
+
+            <div
+                style="margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                <div>
+                    <div style="color: var(--text-muted)">Total Revenue</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;" id="statRevenue">RS 5,420</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-muted)">Top Product</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;" id="statProduct">Fresh Apples</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-muted)">Growth</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: #27ae60" id="statGrowth">↑ 15%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/data.js?v=2"></script>
+    <script src="../js/auth.js?v=2"></script>
+    <script src="../js/farmer.js?v=2"></script>
+</body>
+
+</html>

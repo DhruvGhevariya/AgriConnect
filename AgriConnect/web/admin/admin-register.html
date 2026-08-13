@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register Admin - AgriConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-wrapper theme-admin">
+        <div class="auth-container">
+            <div class="auth-image-side">
+                <div class="auth-image-text">
+                    <h3>Join the<br>Admin Team</h3>
+                    <p>Help us manage the AgriConnect system.</p>
+                </div>
+            </div>
+
+            <div class="auth-form-side">
+                <a href="../index.html" class="logo-text">🌱 AgriConnect</a>
+                <div class="auth-header">
+                    <h2>Admin Registration</h2>
+                    <p>Create a verified administrator account</p>
+                </div>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" required placeholder="Create a username">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Access Code</label>
+                        <input type="password" id="accessCode" placeholder="Required for Admin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit">Register Admin</button>
+                </form>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: #666">Already an Admin? <a href="admin-login.html"
+                            style="color: #232526; font-weight: 600">Login</a></p>
+                </div>
+                <a href="../index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/validation.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const accessCode = document.getElementById('accessCode').value;
+            const password = document.getElementById('password').value;
+
+            // Simple security check for admin registration
+            if (accessCode !== 'AGRI-ADMIN-2025') {
+                alert('Invalid Access Code! Admin registration is restricted.');
+                return;
+            }
+
+            if (!Validation.validateEmail(email)) {
+                alert('Invalid Email Address!');
+                return;
+            }
+
+            const hashedPassword = Validation.hashPassword(password);
+
+            try {
+                DB.registerUser({ name, username, email, password: hashedPassword, role: 'admin' });
+                alert('Admin Account Created! Please login.');
+                window.location.href = 'admin-login.html';
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Seasonal Veggies - AgriConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/customer.css">
+</head>
+
+<body>
+
+    <nav class="navbar customer-header">
+        <div class="container nav-flex">
+            <a href="customer-home.html" class="logo">🌱 AgriConnect</a>
+            <div class="nav-links">
+                <a href="customer-home.html">Home</a>
+                <a href="cart.html" class="cart-icon">
+                    🛒 <span id="cartCount" class="cart-count">0</span>
+                </a>
+                <a href="profile.html">Profile</a>
+                <div class="auth-links"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 40px;">
+        <h1 class="fade-in">Seasonal Vegetables</h1>
+        <p class="fade-in" style="color: var(--text-muted)">Fresh picked for the season</p>
+
+        <div class="product-grid" id="productsContainer">
+            <!-- Populated by customer.js -->
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/customer.js"></script>
+</body>
+
+</html>

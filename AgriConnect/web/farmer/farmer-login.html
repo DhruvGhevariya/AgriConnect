@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Farmer Login - AgriConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-wrapper theme-farmer">
+        <div class="auth-container">
+            <div class="auth-image-side">
+                <div class="auth-image-text">
+                    <h3>Grow Your<br>Business</h3>
+                    <p>Reach thousands of customers directly.</p>
+                </div>
+            </div>
+
+            <div class="auth-form-side">
+                <a href="../index.html" class="logo-text">🌱 AgriConnect</a>
+                <div class="auth-header">
+                    <h2>Farmer Portal</h2>
+                    <p>Login to manage your crops</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" required placeholder="farmer123">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: #666">New Farmer? <a href="farmer-register.html"
+                            style="color: #d35400; font-weight: 600">Register Here</a></p>
+                </div>
+                <a href="../index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/validation.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const hashedPassword = Validation.hashPassword(password);
+
+            const user = DB.login(username, hashedPassword, 'farmer');
+            if (user) {
+                window.location.href = 'farmer-home.html';
+            } else {
+                alert('Invalid credentials!');
+            }
+        });
+
+
+    </script>
+
+</body>
+
+</html>

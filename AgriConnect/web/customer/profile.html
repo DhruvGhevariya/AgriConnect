@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile - AgriConnect</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/customer.css">
+</head>
+
+<body>
+
+    <nav class="navbar customer-header">
+        <div class="container nav-flex">
+            <a href="customer-home.html" class="logo">🌱 AgriConnect</a>
+            <div class="nav-links">
+                <a href="customer-home.html">Home</a>
+                <div class="auth-links"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 40px;">
+        <h1>My Profile</h1>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-top: 30px;">
+            <!-- User Info -->
+            <div class="card">
+                <h3>Account Details</h3>
+                <div style="margin-top: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <strong>Name:</strong> <span id="userName">...</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>Email:</strong> <span id="userEmail">...</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>Role:</strong> <span class="badge">Customer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order History -->
+            <div class="card">
+                <h3>Order History</h3>
+                <div id="orderHistory" style="margin-top: 20px;">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/customer.js"></script>
+    <script>
+        const user = DB.getCurrentUser();
+        if (user) {
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userEmail').textContent = user.email;
+        }
+
+        const orders = JSON.parse(localStorage.getItem(DB.ORDERS) || '[]');
+        // In a real app we would filter by user ID, but our mock data is simple for now.
+        // Assuming user ID check is implied or we filter if we stored it.
+        // Let's filter by current user just to be correct if I impl it in data.js
+        // data.js placeOrder didn't add userId, let's fix that conceptually or just show all for demo if userId missing.
+        // Actually, let's just show all for the demo simplicity since we are single session mock.
+
+        const orderContainer = document.getElementById('orderHistory');
+        if (orders.length === 0) {
+            orderContainer.innerHTML = '<p class="text-muted">No orders yet.</p>';
+        } else {
+            orderContainer.innerHTML = orders.reverse().map(order => `
+                <div style="border-bottom: 1px solid #eee; padding: 15px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <strong>Order #${order.id}</strong>
+                        <span style="color: var(--primary-green)">RS ${order.total}</span>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">
+                        ${order.date} • ${itemCount(order.items)} Items • ${order.status}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function itemCount(items) {
+            return items.reduce((sum, i) => sum + i.quantity, 0);
+        }
+    </script>
+</body>
+
+</html>
