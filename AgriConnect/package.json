@@ -2,10 +2,10 @@
   "name": "agriconnect",
   "version": "1.0.0",
   "description": "AgriConnect Full Stack App",
-  "main": "server.js",
+  "main": "server/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
   },
   "dependencies": {
     "body-parser": "^1.20.2",
